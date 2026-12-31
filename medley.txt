@@ -1,0 +1,19 @@
+Make an Android app with a very specific, minimalist UI for music playback in just one folder on the device. App name "Medley". Package "bolu.medley". Absolutely no bells and whistles, minimalist UI and minimal feature set. Do not add anything I'm not explicitly asking for.
+
+The app uses the "Themes" folder in root of storage (only). That folder contains a bunch of mp3 files (about 100 or so, about one minute long each). Assume folder and files exist. Request appropriate permission on startup or in manifest or whatever is the right thing to do.
+
+App has only two screens: list and play.
+
+List screen shows a list of file names in the Themes folder (without the mp3 extension, middle ellipsis if needed). Simple list of names, no other data. List is scrollable. When user taps one of the names, play screen for that file opens. List screen is NOT the screen to show when app starts. When app starts, play screen for a random file opens.
+
+Play screen plays a file. Playback starts immediately. Screen contains file name at the top (without mp3 extension, centered, middle ellipsis if needed), ten horizontal bars in the middle (largest part of UI), two buttons at the bottom. No gaps between UI elements (no paddings, no margins - fill whole available area). When user taps file name at the top, exit play screen (stop playback) and open list screen. Buttons at the bottom are: "STOP" and "SKIP" (capitalized). Stop button stops playback but does not exit the play screen. Skip button replaces the current play screen with a play screen for another random file (and starts playback). When playback of the current file finishes, same thing happens: play another random file (just like when user presses "SKIP").
+
+The ten horizontal bars in the middle of the play screen are for tracking playback progress. While the file plays, the bars fill up, showing progress through the file. When started, they are all empty, when finished, they are all full. They fill one by one, that is, during playback of the first 1/10 of the file, first scrollbars fills gradually, then, during playback of the second 1/10 of the file, second bar fills gradually and so on.
+
+Tapping on a bar plays music starting from the corresponding position in the file. Holding a bar activates hold-to-play: it starts playback from that position in the file but only plays until user releases finger. If playback reaches end of file while user is holding finger down, do not load another file (behave as if "STOP" was pressed). 
+
+When picking random files, keep track of which files were already played TODAY and prefer random file among those that weren't played yet. If all were played, start over (don't track the order of files played, just remember what was played today and clear the list of played if all were played). No visual indication of what was played or not.
+
+Sound should work properly on the car when connected to Android Auto. (No dedicated Android Auto UI - UI stays on phone).
+
+I also want a persistent notification in the notification bar. It launches the app. Text: "Sing a theme".
